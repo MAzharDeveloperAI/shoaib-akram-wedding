@@ -153,8 +153,31 @@ h2{letter-spacing:.5px;line-height:1.08}
  h1{font-size:clamp(52px,15vw,76px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== CINEMATIC FILM VIBE ===== */
+.hero{background:linear-gradient(180deg,rgba(4,8,20,.25),rgba(4,8,20,.55) 55%,var(--bg)),url('hero.webp') center/cover no-repeat;animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{from{background-size:auto 112%}to{background-size:auto 128%}}
+@media(min-width:900px){.hero{background-size:cover} @keyframes kenburns{from{background-position:center 38%}to{background-position:center 58%}}}
+#doorScreen{background:linear-gradient(rgba(4,8,20,.35),rgba(4,8,20,.72)),url('hero.webp') center/cover}
+.door{opacity:.92}
+.arch{background:linear-gradient(160deg,rgba(8,14,34,.52),rgba(8,14,34,.28));border-color:rgba(243,210,122,.75)}
+.filmbar{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:80;transition:transform 1.4s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.filmbar.top{top:0}.filmbar.bottom{bottom:0}
+body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom{transform:translateY(100%)}
+.credits{letter-spacing:5px;text-transform:uppercase;font-size:11px;opacity:.9}
+.shayari{font-family:Amiri,serif;font-size:clamp(28px,7vw,46px);line-height:1.9;color:var(--gold2)}
+.s1{background:linear-gradient(#0003,#000d),url('mehndi.webp') center/cover}
+.s2{background:linear-gradient(#0003,#000d),url('hero.webp') center/cover}
+.s3{background:linear-gradient(#0003,#000d),url('walima.webp') center/cover}
+.scene{min-height:420px}
+.scratchwrap{position:relative;max-width:460px;margin:24px auto;border-radius:26px;overflow:hidden;box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.scratchbase{padding:44px 20px;background:linear-gradient(145deg,#14204d,#070d24);color:var(--gold2);font-family:'Great Vibes',cursive;font-size:52px}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.road{position:relative;height:110px;overflow:hidden;border-block:1px dashed rgba(243,210,122,.5);margin:10px 0}
+.baratcar{position:absolute;bottom:18px;left:-180px;font-size:64px;animation:drive 11s linear infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+@keyframes drive{to{transform:translateX(calc(100vw + 360px))}}
 </style></head><body>
-<div id="progressBar"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
+<div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
 
 <div id="doorScreen" onclick="openInvitation()"><div class="door left"></div><div class="door right"></div>
@@ -165,7 +188,7 @@ h2{letter-spacing:.5px;line-height:1.08}
 
 <header class="hero"><div class="arch" id="tiltCard">
 <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-<p class="eyebrow">Together with their families</p>
+<p class="credits">Muhammad Akram &amp; Family Present</p><p class="eyebrow">A Wedding Film · Khanpur Nauranga</p>
 <h1>Muhammad<br>Shoaib Akram</h1><p class="date-strip">The Groom · Son of Muhammad Akram</p>
 <p class="guestline" id="heroGuest">Request the honour of your presence</p>
 <p class="date-strip" id="heroDates"></p>
@@ -179,6 +202,10 @@ h2{letter-spacing:.5px;line-height:1.08}
 <div id="secretDate">08 — 10 · 01 · 2027</div>
 <button class="btn ghost dua" onclick="sendDua(this)">🤲 Send a Dua <span id="duaCount"></span></button></section>
 
+<section class="reveal"><p class="eyebrow">Shayari</p><div class="shayari">محبت کے سفر کا آغاز ہے یہ<br>دعاؤں میں یاد رکھنا، یہی التجا ہے</div>
+<p>Mohabbat ke safar ka aaghaz hai ye — duaon mein yaad rakhna, yehi iltija hai.</p>
+<div class="scratchwrap"><div class="scratchbase">8 · 9 · 10<br>January 2027</div><canvas id="scratch" width="460" height="220"></canvas></div>
+<p>Scratch karke date reveal karo ✦</p><div class="road"><div class="baratcar">🚗💐</div></div></section>
 <section id="events" class="reveal"><p class="eyebrow">Celebrations</p><h2>Wedding Events</h2><p>Every function, one beautiful link.</p><div class="grid" id="eventGrid"></div></section>
 
 <section class="reveal"><p class="eyebrow">Our story</p><h2>Three Evenings, One Beginning</h2><div class="story">
@@ -247,8 +274,8 @@ const DEFAULT={groom:"Muhammad Shoaib Akram",bride:"",inviter:"Muhammad Akram & 
 {id:"walima",name:"Walima",icon:"🍽️",date:"2027-01-10",time:"14:00",venue:"London Marriage Hall, Khanpur Nauranga"}]};
 let cfg=JSON.parse(localStorage.getItem("shoaibWeddingCfg")||"null")||structuredClone(DEFAULT);
 const q=new URLSearchParams(location.search), guest=q.get("to"), selected=(q.get("events")||"mehndi,baraat,walima").split(",");
-let theme=q.get("theme")||localStorage.getItem("shoaibTheme")||"sage";
-function setTheme(t){theme=t;document.querySelectorAll(".design").forEach(d=>d.classList.toggle("selected",d.getAttribute("onclick").includes("'"+t+"'")));localStorage.setItem("shoaibTheme",t);document.body.className=t==="emerald"?"":t}
+let theme=q.get("theme")||localStorage.getItem("shoaibThemeV2")||"midnight";
+function setTheme(t){theme=t;document.querySelectorAll(".design").forEach(d=>d.classList.toggle("selected",d.getAttribute("onclick").includes("'"+t+"'")));localStorage.setItem("shoaibThemeV2",t);document.body.className=t==="emerald"?"":t}
 setTheme(theme);
 const EVENT_ICONS={mehndi:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="7"/><path d="M32 6c5 8 5 14 0 19-5-5-5-11 0-19ZM32 58c-5-8-5-14 0-19 5 5 5 11 0 19ZM6 32c8-5 14-5 19 0-5 5-11 5-19 0ZM58 32c-8 5-14 5-19 0 5-5 11-5 19 0Z"/></svg>',baraat:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 42h34l6-14h8v14"/><circle cx="18" cy="48" r="6"/><circle cx="46" cy="48" r="6"/><path d="M24 48h16M14 28c6-8 16-10 24-4"/></svg>',walima:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="34" r="18"/><circle cx="32" cy="34" r="10"/><path d="M10 12v14M6 12v8a4 4 0 0 0 8 0v-8M54 12c-4 6-4 12 0 16v24"/></svg>'};
 function fmtDate(d){return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
@@ -284,7 +311,7 @@ function submitRsvp(e){e.preventDefault();const txt=`Assalamualaikum! RSVP for $
 const cv=petals,ctx=cv.getContext("2d");let W,H,parts=[];
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}resize();addEventListener("resize",resize);
 for(let i=0;i<55;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:5+Math.random()*9,v:.4+Math.random(),r:Math.random()*6.28});
-(function draw(){ctx.clearRect(0,0,W,H);parts.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.r+=.01);if(p.y>H+20){p.y=-20;p.x=Math.random()*W}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle="rgba(255,182,193,.75)";ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.55,0,0,6.28);ctx.fill();ctx.restore()});requestAnimationFrame(draw)})();
+(function draw(){ctx.clearRect(0,0,W,H);parts.forEach(p=>{if(p.fire){p.x+=p.vx;p.y+=p.v;p.v+=.045}else{p.y+=p.v;p.x+=Math.sin(p.r+=.01)}if(p.y>H+20){p.y=-20;p.x=Math.random()*W}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle="rgba(255,182,193,.75)";ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.55,0,0,6.28);ctx.fill();ctx.restore()});requestAnimationFrame(draw)})();
 function burst(){for(let i=0;i<45;i++)parts.push({x:W/2,y:H/3,s:6+Math.random()*10,v:1+Math.random()*2.5,r:Math.random()*6.28})}
 /* tilt */
 tiltCard.addEventListener("mousemove",e=>{const r=tiltCard.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tiltCard.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});
@@ -321,5 +348,11 @@ function updateStats(){const s=JSON.parse(localStorage.getItem('shoaibSentInvite
 for(let i=0;i<26;i++){const s=document.createElement('div');s.className='sparkle';s.textContent='✦';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.fontSize=(10+Math.random()*16)+'px';s.style.animationDelay=(-Math.random()*2.6)+'s';document.body.appendChild(s)}
 addEventListener('scroll',()=>{const p=scrollY/(document.body.scrollHeight-innerHeight);document.getElementById('progressBar').style.width=(p*100)+'%'},{passive:true});
 addEventListener('click',e=>{const hrt=document.createElement('div');hrt.className='heartpop';hrt.textContent='♥';hrt.style.left=e.clientX+'px';hrt.style.top=e.clientY+'px';hrt.style.color='#f3d27a';document.body.appendChild(hrt);setTimeout(()=>hrt.remove(),1200)});
+
+/* fireworks + scratch */
+function fireworks(){for(let b=0;b<5;b++){setTimeout(()=>{const cx=Math.random()*W,cy=H*(.18+Math.random()*.3);for(let i=0;i<42;i++){const a=Math.random()*6.28,v=1.5+Math.random()*3.4;parts.push({x:cx,y:cy,s:3+Math.random()*5,v:Math.sin(a)*v,r:a,fire:true,vx:Math.cos(a)*v})}},b*260)}}
+const _open=openInvitation;
+openInvitation=function(){document.body.classList.add('opened');_open();fireworks()};
+(function(){const c=document.getElementById('scratch');if(!c)return;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,460,220);g.addColorStop(0,'#d4af37');g.addColorStop(.5,'#f3d27a');g.addColorStop(1,'#9a741f');x.fillStyle=g;x.fillRect(0,0,460,220);x.fillStyle='#2c1d02';x.font='700 26px Poppins';x.textAlign='center';x.fillText('SCRATCH HERE ✦',230,118);let down=false;const erase=e=>{if(!down)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*460/r.width,py=(e.clientY-r.top)*220/r.height;x.globalCompositeOperation='destination-out';x.beginPath();x.arc(px,py,34,0,6.28);x.fill()};c.addEventListener('pointerdown',e=>{down=true;erase(e)});c.addEventListener('pointermove',erase);addEventListener('pointerup',()=>down=false)})();
 render();updateStats();
 </script></body></html>
