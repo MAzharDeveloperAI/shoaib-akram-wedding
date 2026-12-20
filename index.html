@@ -124,7 +124,7 @@ body.midnight{--bg:#070d24;--deep:#14204d;--gold:#e0a899;--gold2:#f3c6b8;--accen
 @media(max-width:560px){.designs{grid-template-columns:1fr 1fr}.design{min-height:110px;padding:18px 12px}}
 </style></head><body>
 <div id="progressBar"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
-<div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div><button class="pillbtn" id="musicBtn" onclick="toggleMusic()">♪ Music</button></div></div>
+<div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div><button class="pillbtn" id="musicBtn" onclick="toggleMusic()">♪ Music</button></div></div>
 
 <div id="doorScreen" onclick="openInvitation()"><div class="door left"></div><div class="door right"></div>
 <div class="open-card"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -228,7 +228,7 @@ function render(){
  document.querySelectorAll("[data-groomFull]").forEach(e=>e.textContent=cfg.groom);
  document.querySelectorAll("[data-brideFull]").forEach(e=>e.textContent=cfg.bride);
  document.querySelectorAll("[data-inviter]").forEach(e=>e.textContent=cfg.inviter);
- if(guest){openGuest.textContent="Dear "+guest+", you are invited";heroGuest.textContent="Dear "+guest+", request the honour of your presence";rsvpName.value=guest;adminSection.classList.add("hidden")}
+ if(guest){openGuest.textContent="Dear "+guest+", you are invited";heroGuest.textContent="Dear "+guest+", request the honour of your presence";rsvpName.value=guest;adminSection.classList.add("hidden");document.getElementById("adminNavLink").style.display="none"}
  const evs=cfg.events.filter(e=>selected.includes(e.id));
  heroDates.textContent=evs.map(e=>e.name+" · "+fmtDate(e.date)).join("  |  ");
  eventGrid.innerHTML=evs.map(e=>`<article class="event"><div class="icon">${e.icon}</div><h3>${esc(e.name)}</h3><p class="when">${fmtDate(e.date)}<br>${fmtTime(e.time)}</p><p>📍 ${esc(e.venue)}</p><button class="smallbtn" onclick="maps('${esc(e.venue)}')">Open Maps</button><button class="smallbtn" onclick="calendar('${e.id}')">Add to Calendar</button></article>`).join("");
