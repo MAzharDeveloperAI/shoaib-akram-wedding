@@ -176,6 +176,15 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
 .road{position:relative;height:110px;overflow:hidden;border-block:1px dashed rgba(243,210,122,.5);margin:10px 0}
 .baratcar{position:absolute;bottom:18px;left:-180px;font-size:64px;animation:drive 11s linear infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
 @keyframes drive{to{transform:translateX(calc(100vw + 360px))}}
+
+/* opening fit + letterbox visibility */
+.filmbar{z-index:110;height:5vh}
+#doorScreen{overflow:hidden}
+.open-card{max-height:100svh;overflow:hidden;padding:14px 20px}
+.open-names{font-size:clamp(44px,9vh,84px)}
+.seal{width:96px;height:96px;margin:14px auto}
+.door{opacity:.86}
+@media(max-height:700px){.bismillah{font-size:24px}.open-names{font-size:46px}.seal{width:78px;height:78px;font-size:24px}.guestline{font-size:19px}}
 </style></head><body>
 <div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
@@ -310,9 +319,9 @@ function submitRsvp(e){e.preventDefault();const txt=`Assalamualaikum! RSVP for $
 /* petals */
 const cv=petals,ctx=cv.getContext("2d");let W,H,parts=[];
 function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}resize();addEventListener("resize",resize);
-for(let i=0;i<55;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:5+Math.random()*9,v:.4+Math.random(),r:Math.random()*6.28});
-(function draw(){ctx.clearRect(0,0,W,H);parts.forEach(p=>{if(p.fire){p.x+=p.vx;p.y+=p.v;p.v+=.045}else{p.y+=p.v;p.x+=Math.sin(p.r+=.01)}if(p.y>H+20){p.y=-20;p.x=Math.random()*W}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle="rgba(255,182,193,.75)";ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.55,0,0,6.28);ctx.fill();ctx.restore()});requestAnimationFrame(draw)})();
-function burst(){for(let i=0;i<45;i++)parts.push({x:W/2,y:H/3,s:6+Math.random()*10,v:1+Math.random()*2.5,r:Math.random()*6.28})}
+for(let i=0;i<26;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:5+Math.random()*9,v:.4+Math.random(),r:Math.random()*6.28});
+(function draw(){ctx.clearRect(0,0,W,H);parts=parts.filter(p=>!p.dead);if(parts.length>90)parts.splice(26,parts.length-90);parts.forEach(p=>{if(p.fire){p.x+=p.vx;p.y+=p.v;p.v+=.045}else{p.y+=p.v;p.x+=Math.sin(p.r+=.01)}if(p.fire&&p.y>H+20){p.dead=true}if(p.y>H+20&&!p.fire){p.y=-20;p.x=Math.random()*W}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle="rgba(255,182,193,.5)";ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.55,0,0,6.28);ctx.fill();ctx.restore()});requestAnimationFrame(draw)})();
+function burst(){for(let i=0;i<22;i++)parts.push({x:W/2,y:H/3,s:6+Math.random()*10,v:1+Math.random()*2.5,r:Math.random()*6.28})}
 /* tilt */
 tiltCard.addEventListener("mousemove",e=>{const r=tiltCard.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tiltCard.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});
 tiltCard.addEventListener("mouseleave",()=>tiltCard.style.transform="");
@@ -350,7 +359,7 @@ addEventListener('scroll',()=>{const p=scrollY/(document.body.scrollHeight-inner
 addEventListener('click',e=>{const hrt=document.createElement('div');hrt.className='heartpop';hrt.textContent='♥';hrt.style.left=e.clientX+'px';hrt.style.top=e.clientY+'px';hrt.style.color='#f3d27a';document.body.appendChild(hrt);setTimeout(()=>hrt.remove(),1200)});
 
 /* fireworks + scratch */
-function fireworks(){for(let b=0;b<5;b++){setTimeout(()=>{const cx=Math.random()*W,cy=H*(.18+Math.random()*.3);for(let i=0;i<42;i++){const a=Math.random()*6.28,v=1.5+Math.random()*3.4;parts.push({x:cx,y:cy,s:3+Math.random()*5,v:Math.sin(a)*v,r:a,fire:true,vx:Math.cos(a)*v})}},b*260)}}
+function fireworks(){for(let b=0;b<5;b++){setTimeout(()=>{const cx=Math.random()*W,cy=H*(.18+Math.random()*.3);for(let i=0;i<20;i++){const a=Math.random()*6.28,v=1.5+Math.random()*3.4;parts.push({x:cx,y:cy,s:3+Math.random()*5,v:Math.sin(a)*v,r:a,fire:true,vx:Math.cos(a)*v})}},b*260)}}
 const _open=openInvitation;
 openInvitation=function(){document.body.classList.add('opened');_open();fireworks()};
 (function(){const c=document.getElementById('scratch');if(!c)return;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,460,220);g.addColorStop(0,'#d4af37');g.addColorStop(.5,'#f3d27a');g.addColorStop(1,'#9a741f');x.fillStyle=g;x.fillRect(0,0,460,220);x.fillStyle='#2c1d02';x.font='700 26px Poppins';x.textAlign='center';x.fillText('SCRATCH HERE ✦',230,118);let down=false;const erase=e=>{if(!down)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*460/r.width,py=(e.clientY-r.top)*220/r.height;x.globalCompositeOperation='destination-out';x.beginPath();x.arc(px,py,34,0,6.28);x.fill()};c.addEventListener('pointerdown',e=>{down=true;erase(e)});c.addEventListener('pointermove',erase);addEventListener('pointerup',()=>down=false)})();
