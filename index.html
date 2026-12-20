@@ -122,9 +122,40 @@ body.midnight{--bg:#070d24;--deep:#14204d;--gold:#e0a899;--gold2:#f3c6b8;--accen
 .design:hover{transform:translateY(-8px) scale(1.03)}.design span{opacity:.85;font-size:13px}
 .d1{background:linear-gradient(150deg,#aeb89a,#5c6b4c)}.d2{background:linear-gradient(150deg,#1d6b4a,#07130e)}.d3{background:linear-gradient(150deg,#8c1d36,#2a050d)}.d4{background:linear-gradient(150deg,#f3d9b8,#c47b58)}.d5{background:linear-gradient(150deg,#2b3a7a,#070d24)}
 @media(max-width:560px){.designs{grid-template-columns:1fr 1fr}.design{min-height:110px;padding:18px 12px}}
+
+/* ===== DESIGNER UI/UX UPGRADE ===== */
+:root{--radius:26px}
+body{font-size:16px;line-height:1.65;letter-spacing:.1px}
+section{padding:84px 20px}
+h2{letter-spacing:.5px;line-height:1.08}
+.eyebrow{font-weight:700}
+.arch{padding:64px 30px 46px}
+.event{border-radius:30px;padding:38px 26px}
+.event .icon{width:76px;height:76px;margin:0 auto 8px;display:grid;place-items:center;border-radius:50%;color:var(--gold2);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.32),rgba(255,255,255,.06));border:1px solid rgba(243,210,122,.65);box-shadow:0 16px 38px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.event .icon svg{width:42px;height:42px}
+.btn,.smallbtn,.tabbtn,.design{min-height:48px}
+.btn:focus-visible,.smallbtn:focus-visible,.tabbtn:focus-visible,.design:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.design{position:relative;overflow:hidden}
+.design:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 12%,rgba(255,255,255,.55),transparent 34%),repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.07) 14px 15px)}
+.design b,.design span{position:relative}
+.design.selected{outline:3px solid var(--gold2);outline-offset:3px;transform:translateY(-6px)}
+.design.selected:after{content:"✓ Selected";position:absolute;top:12px;right:12px;background:#fff;color:#222;font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px}
+.scrollcue{font-size:34px;color:var(--gold2);animation:cue 1.8s ease-in-out infinite;line-height:1}
+@keyframes cue{50%{transform:translateY(9px);opacity:.45}}
+.bottomnav{display:none}
+@media(max-width:760px){
+ body{padding-bottom:86px}
+ .bottomnav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;justify-content:space-around;padding:10px 6px;border-radius:24px;background:rgba(10,20,15,.55);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(243,210,122,.5);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+ .bottomnav a{color:#fff8e7;text-decoration:none;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px;padding:4px 0;border-radius:16px}
+ .bottomnav a span{font-size:11px;font-weight:600;letter-spacing:.6px}
+ .bottomnav a:active{background:rgba(212,175,55,.3)}
+ section{padding:64px 16px}
+ h1{font-size:clamp(52px,15vw,76px)}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body>
 <div id="progressBar"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
-<div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div><button class="pillbtn" id="musicBtn" onclick="toggleMusic()">♪ Music</button></div></div>
+<div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
 
 <div id="doorScreen" onclick="openInvitation()"><div class="door left"></div><div class="door right"></div>
 <div class="open-card"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -140,7 +171,7 @@ body.midnight{--bg:#070d24;--deep:#14204d;--gold:#e0a899;--gold2:#f3c6b8;--accen
 <p class="date-strip" id="heroDates"></p>
 <div class="count"><div><b id="cd">0</b><span>Days</span></div><div><b id="ch">0</b><span>Hours</span></div><div><b id="cm">0</b><span>Minutes</span></div><div><b id="cs">0</b><span>Seconds</span></div></div>
 <a class="btn" href="#events">View Events</a><a class="btn ghost" href="#rsvp">RSVP</a><a class="btn ghost" href="tel:+923008394784">📞 0300 8394784</a>
-<p>Invited by <b data-inviter>Muhammad Akram &amp; Family</b> · Residence: Khanpur Nauranga</p>
+<div class="scrollcue">⌄</div><p>Invited by <b data-inviter>Muhammad Akram &amp; Family</b> · Residence: Khanpur Nauranga</p>
 </div></header><div class="marquee"><span>✦ MUHAMMAD SHOAIB AKRAM ✦ MEHNDI 8 JAN ✦ BARAT 9 JAN ✦ WALIMA 10 JAN 2027 ✦ KHANPUR NAURANGA ✦ MUHAMMAD SHOAIB AKRAM ✦ MEHNDI 8 JAN ✦ BARAT 9 JAN ✦ WALIMA 10 JAN 2027 ✦ KHANPUR NAURANGA ✦&nbsp;</span></div>
 
 <section class="reveal"><p class="eyebrow">A little magic</p><h2>Light the Lanterns</h2><p>Tap all three lanterns to reveal our date.</p>
@@ -208,7 +239,7 @@ body.midnight{--bg:#070d24;--deep:#14204d;--gold:#e0a899;--gold2:#f3c6b8;--accen
 </div><div class="tabpage" id="tab-security"><h3>🔐 Change Password</h3><label>New password (min 8, letter + number)</label><input id="newPass" type="password"><button class="smallbtn" onclick="changePass()">Change Password</button>
 </div></div></div></div></section>
 
-<footer>Made with love ♥ by <b>Mirza Muhammad Azhar</b></footer><div class="toast" id="toastEl"></div>
+<footer>Made with love ♥ by <b>Mirza Muhammad Azhar</b></footer><nav class="bottomnav"><a href="#events">✦<span>Events</span></a><a href="#rsvp">♥<span>RSVP</span></a><a href="tel:+923008394784">☎<span>Call</span></a><a href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">↑<span>Top</span></a></nav><div class="toast" id="toastEl"></div>
 <script>
 const DEFAULT={groom:"Muhammad Shoaib Akram",bride:"",inviter:"Muhammad Akram & Family",events:[
 {id:"mehndi",name:"Mehndi",icon:"🌼",date:"2027-01-08",time:"21:00",venue:"Khanpur Nauranga"},
@@ -217,8 +248,9 @@ const DEFAULT={groom:"Muhammad Shoaib Akram",bride:"",inviter:"Muhammad Akram & 
 let cfg=JSON.parse(localStorage.getItem("shoaibWeddingCfg")||"null")||structuredClone(DEFAULT);
 const q=new URLSearchParams(location.search), guest=q.get("to"), selected=(q.get("events")||"mehndi,baraat,walima").split(",");
 let theme=q.get("theme")||localStorage.getItem("shoaibTheme")||"sage";
-function setTheme(t){theme=t;localStorage.setItem("shoaibTheme",t);document.body.className=t==="emerald"?"":t}
+function setTheme(t){theme=t;document.querySelectorAll(".design").forEach(d=>d.classList.toggle("selected",d.getAttribute("onclick").includes("'"+t+"'")));localStorage.setItem("shoaibTheme",t);document.body.className=t==="emerald"?"":t}
 setTheme(theme);
+const EVENT_ICONS={mehndi:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="7"/><path d="M32 6c5 8 5 14 0 19-5-5-5-11 0-19ZM32 58c-5-8-5-14 0-19 5 5 5 11 0 19ZM6 32c8-5 14-5 19 0-5 5-11 5-19 0ZM58 32c-8 5-14 5-19 0 5-5 11-5 19 0Z"/></svg>',baraat:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 42h34l6-14h8v14"/><circle cx="18" cy="48" r="6"/><circle cx="46" cy="48" r="6"/><path d="M24 48h16M14 28c6-8 16-10 24-4"/></svg>',walima:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="34" r="18"/><circle cx="32" cy="34" r="10"/><path d="M10 12v14M6 12v8a4 4 0 0 0 8 0v-8M54 12c-4 6-4 12 0 16v24"/></svg>'};
 function fmtDate(d){return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
 function fmtTime(t){let[h,m]=t.split(":").map(Number);return ((h+11)%12+1)+":"+String(m).padStart(2,"0")+" "+(h>=12?"PM":"AM")}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -231,7 +263,7 @@ function render(){
  if(guest){openGuest.textContent="Dear "+guest+", you are invited";heroGuest.textContent="Dear "+guest+", request the honour of your presence";rsvpName.value=guest;adminSection.classList.add("hidden");document.getElementById("adminNavLink").style.display="none"}
  const evs=cfg.events.filter(e=>selected.includes(e.id));
  heroDates.textContent=evs.map(e=>e.name+" · "+fmtDate(e.date)).join("  |  ");
- eventGrid.innerHTML=evs.map(e=>`<article class="event"><div class="icon">${e.icon}</div><h3>${esc(e.name)}</h3><p class="when">${fmtDate(e.date)}<br>${fmtTime(e.time)}</p><p>📍 ${esc(e.venue)}</p><button class="smallbtn" onclick="maps('${esc(e.venue)}')">Open Maps</button><button class="smallbtn" onclick="calendar('${e.id}')">Add to Calendar</button></article>`).join("");
+ eventGrid.innerHTML=evs.map(e=>`<article class="event"><div class="icon">${EVENT_ICONS[e.id]||e.icon}</div><h3>${esc(e.name)}</h3><p class="when">${fmtDate(e.date)}<br>${fmtTime(e.time)}</p><p>📍 ${esc(e.venue)}</p><button class="smallbtn" onclick="maps('${esc(e.venue)}')">Open Maps</button><button class="smallbtn" onclick="calendar('${e.id}')">Add to Calendar</button></article>`).join("");
  eventChecks.innerHTML=cfg.events.map(e=>`<label class="check"><input type="checkbox" value="${e.id}" checked> ${e.icon} ${esc(e.name)}<br><small>${fmtDate(e.date)}</small></label>`).join("");
  cfgGroom.value=cfg.groom;cfgBride.value=cfg.bride;cfgInviter.value=cfg.inviter;
  cfgEvents.innerHTML=cfg.events.map((e,i)=>`<h4>${e.icon} ${esc(e.name)}</h4><label>Date</label><input type="date" id="cfgDate${i}" value="${e.date}"><label>Time</label><input type="time" id="cfgTime${i}" value="${e.time}"><label>Venue</label><input id="cfgVenue${i}" value="${esc(e.venue)}">`).join("");
@@ -243,7 +275,7 @@ function maps(v){open("https://www.google.com/maps/search/?api=1&query="+encodeU
 function calendar(id){const e=cfg.events.find(x=>x.id===id),d=e.date.replaceAll("-",""),t=e.time.replace(":","")+"00";
  const ics=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","DTSTART:"+d+"T"+t,"SUMMARY:"+e.name+" — "+cfg.groom+" Wedding","LOCATION:"+e.venue,"END:VEVENT","END:VCALENDAR"].join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=e.id+".ics";a.click()}
-function openInvitation(){document.getElementById("doorScreen").classList.add("open");burst();startMusic();setTimeout(()=>document.getElementById("doorScreen").classList.add("gone"),1700)}
+function openInvitation(){document.getElementById("doorScreen").classList.add("open");burst();setTimeout(()=>document.getElementById("doorScreen").classList.add("gone"),1700)}
 let lit=0;function light(el){if(el.classList.contains("lit"))return;el.classList.add("lit");if(++lit===3){secretDate.classList.add("show");burst()}}
 let duas=+localStorage.getItem("duas")||0;duaCount.textContent=duas?"("+duas+")":"";
 function sendDua(){duas++;localStorage.setItem("duas",duas);duaCount.textContent="("+duas+")";burst();toast("JazakAllah! Your dua was sent 🤲")}
@@ -257,11 +289,6 @@ function burst(){for(let i=0;i<45;i++)parts.push({x:W/2,y:H/3,s:6+Math.random()*
 /* tilt */
 tiltCard.addEventListener("mousemove",e=>{const r=tiltCard.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tiltCard.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});
 tiltCard.addEventListener("mouseleave",()=>tiltCard.style.transform="");
-/* music: soft generated ambient */
-let audio,musicOn=false,musicTimer;
-function note(f,t){const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+1.7)}
-function startMusic(){try{if(musicOn)return;audio=audio||new(window.AudioContext||window.webkitAudioContext)();musicOn=true;musicBtn.textContent="♪ Music On";const scale=[293.66,329.63,392,440,523.25,587.33];let i=0;const play=()=>{if(!musicOn)return;note(scale[i++%scale.length],audio.currentTime);note(146.83,audio.currentTime)};play();musicTimer=setInterval(play,1400)}catch(e){}}
-function toggleMusic(){if(musicOn){musicOn=false;clearInterval(musicTimer);musicBtn.textContent="♪ Music"}else startMusic()}
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
 function toast(m){const t=document.getElementById("toastEl");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
