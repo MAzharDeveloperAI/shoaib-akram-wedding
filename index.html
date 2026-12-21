@@ -144,13 +144,26 @@ h2{letter-spacing:.5px;line-height:1.08}
 @keyframes cue{50%{transform:translateY(9px);opacity:.45}}
 .bottomnav{display:none}
 @media(max-width:760px){
- body{padding-bottom:86px}
- .bottomnav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;justify-content:space-around;padding:10px 6px;border-radius:24px;background:rgba(10,20,15,.55);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(243,210,122,.5);box-shadow:0 20px 50px rgba(0,0,0,.5)}
- .bottomnav a{color:#fff8e7;text-decoration:none;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px;padding:4px 0;border-radius:16px}
- .bottomnav a span{font-size:11px;font-weight:600;letter-spacing:.6px}
- .bottomnav a:active{background:rgba(212,175,55,.3)}
- section{padding:64px 16px}
+ body{padding-bottom:28px}
+ .topbar{padding:14px 20px}
+ .logo{font-size:50px}
+ /* SIDE NAV (mobile) — vertical glass dock on the right edge, bigger touch targets */
+ .bottomnav{display:flex;flex-direction:column;position:fixed;right:10px;left:auto;top:50%;bottom:auto;transform:translate(130%,-50%);transition:transform .8s cubic-bezier(.2,.8,.2,1) .35s;z-index:90;gap:6px;padding:16px 8px;border-radius:30px;background:linear-gradient(165deg,rgba(255,255,255,.2),rgba(10,20,15,.52) 55%);backdrop-filter:blur(22px) saturate(185%);-webkit-backdrop-filter:blur(22px) saturate(185%);border:1px solid rgba(243,210,122,.55);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+ body.opened .bottomnav{transform:translate(0,-50%)}
+ .bottomnav a{color:#fff8e7;text-decoration:none;font-size:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:60px;min-height:60px;padding:9px 4px;border-radius:22px;line-height:1.1}
+ .bottomnav a span{font-size:12px;font-weight:700;letter-spacing:.6px}
+ .bottomnav a:active{background:rgba(212,175,55,.35)}
+ /* keep content clear of the side dock so nothing collapses under it */
+ section{padding:64px 92px 64px 16px}
+ footer{padding:30px 96px 38px 20px;font-size:clamp(18px,5.2vw,22px);line-height:1.55;overflow-wrap:break-word}
  h1{font-size:clamp(52px,15vw,76px)}
+}
+@media(max-width:380px){
+ .bottomnav{right:8px;padding:12px 6px;border-radius:26px}
+ .bottomnav a{font-size:22px;min-width:52px;min-height:54px;border-radius:19px}
+ .bottomnav a span{font-size:11px}
+ section{padding-right:80px}
+ footer{padding-right:84px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
@@ -191,7 +204,7 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
 .topbar{padding:12px 22px}
 .admin-side .avatar{width:84px;height:84px;font-size:38px}
 .sparkle{opacity:.8}
-@media(max-width:560px){.logo{font-size:38px}.topbar{padding:10px 16px}}
+@media(max-width:560px){.logo{font-size:48px}.topbar{padding:13px 18px}}
 </style></head><body>
 <div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
