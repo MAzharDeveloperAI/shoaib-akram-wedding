@@ -207,6 +207,25 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
 .admin-side .avatar{width:84px;height:84px;font-size:38px}
 .sparkle{opacity:.8}
 @media(max-width:560px){.logo{font-size:48px}.topbar{padding:13px 18px}}
+
+/* ===== MOBILE: compact topbar + hideable side dock (max design view) ===== */
+#dockToggle{display:none}
+@media(max-width:760px){
+ .topbar{top:8px;left:8px;right:8px;padding:6px 14px;transition:transform .45s ease,opacity .45s ease}
+ .topbar.topbar-hidden{transform:translateY(-150%);opacity:0;pointer-events:none}
+ .logo{font-size:32px}
+ .dot{width:20px;height:20px;border-width:1.5px}
+ .themes{gap:5px}
+ section,.hero,footer{transition:padding .55s ease}
+ body.dock-hidden .bottomnav{transform:translate(175%,-50%)}
+ body.dock-hidden section{padding-right:16px}
+ body.dock-hidden .hero{padding-right:18px}
+ body.dock-hidden footer{padding-right:20px}
+ #dockToggle{display:flex;align-items:center;justify-content:center;position:fixed;right:12px;bottom:104px;z-index:91;width:52px;height:52px;border-radius:50%;border:1px solid rgba(243,210,122,.6);background:linear-gradient(165deg,rgba(255,255,255,.22),rgba(10,20,15,.55) 60%);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:0 14px 36px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4);color:#fff8e7;font-size:24px;cursor:pointer;opacity:0;pointer-events:none;transform:translateX(80px);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+ body.opened #dockToggle{opacity:1;pointer-events:auto;transform:translateX(0)}
+ #dockToggle:active{background:rgba(212,175,55,.4)}
+}
+@media(max-width:560px){.logo{font-size:30px}.topbar{padding:6px 12px}}
 </style></head><body>
 <div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
@@ -297,7 +316,7 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
 </div><div class="tabpage" id="tab-security"><h3>🔐 Change Password</h3><label>New password (min 8, letter + number)</label><input id="newPass" type="password"><button class="smallbtn" onclick="changePass()">Change Password</button>
 </div></div></div></div></section>
 
-<footer>Made with love ♥ by <b>Mirza Muhammad Azhar</b></footer><nav class="bottomnav"><a href="#events">✦<span>Events</span></a><a href="#rsvp">♥<span>RSVP</span></a><a href="tel:+923008394784">☎<span>Call</span></a><a href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">↑<span>Top</span></a></nav><div class="toast" id="toastEl"></div>
+<footer>Made with love ♥ by <b>Mirza Muhammad Azhar</b></footer><nav class="bottomnav"><a href="#events">✦<span>Events</span></a><a href="#rsvp">♥<span>RSVP</span></a><a href="tel:+923008394784">☎<span>Call</span></a><a href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">↑<span>Top</span></a></nav><button id="dockToggle" aria-label="Show or hide side menu" onclick="toggleDock()">›</button><div class="toast" id="toastEl"></div>
 <script>
 const DEFAULT={groom:"Muhammad Shoaib Akram",bride:"",inviter:"Muhammad Akram & Family",events:[
 {id:"mehndi",name:"Mehndi",icon:"🌼",date:"2027-01-08",time:"21:00",venue:"Khanpur Nauranga"},
@@ -386,4 +405,11 @@ const _open=openInvitation;
 openInvitation=function(){document.body.classList.add('opened');_open();fireworks()};
 (function(){const c=document.getElementById('scratch');if(!c)return;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,460,220);g.addColorStop(0,'#d4af37');g.addColorStop(.5,'#f3d27a');g.addColorStop(1,'#9a741f');x.fillStyle=g;x.fillRect(0,0,460,220);x.fillStyle='#2c1d02';x.font='700 26px Poppins';x.textAlign='center';x.fillText('SCRATCH HERE ✦',230,118);let down=false;const erase=e=>{if(!down)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*460/r.width,py=(e.clientY-r.top)*220/r.height;x.globalCompositeOperation='destination-out';x.beginPath();x.arc(px,py,34,0,6.28);x.fill()};c.addEventListener('pointerdown',e=>{down=true;erase(e)});c.addEventListener('pointermove',erase);addEventListener('pointerup',()=>down=false)})();
 render();updateStats();
+
+function toggleDock(){const h=document.body.classList.toggle('dock-hidden');document.getElementById('dockToggle').textContent=h?'‹':'›'}
+(function(){let lastY=scrollY;const bar=document.querySelector('.topbar');addEventListener('scroll',()=>{if(innerWidth>760||!document.body.classList.contains('opened'))return;const y=scrollY;if(y>160&&y>lastY+6)bar.classList.add('topbar-hidden');else if(y<lastY-6||y<80)bar.classList.remove('topbar-hidden');lastY=y},{passive:true})})();
+
+/* Admin idle auto-logout (15 min) */
+(function(){let idle;function arm(){clearTimeout(idle);if(sessionStorage.getItem('admin'))idle=setTimeout(()=>{logout();toast('Logged out (idle)')},15*60*1000)}
+['click','keydown','touchstart'].forEach(e=>addEventListener(e,arm,{passive:true}));arm()})();
 </script></body></html>
