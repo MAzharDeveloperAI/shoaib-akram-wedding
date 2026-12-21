@@ -270,7 +270,7 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
 <button class="btn" onclick="login()">Sign In</button><p id="loginMsg"></p></div>
 
 <div class="panel hidden" id="adminPanel">
-<div class="admin-shell"><aside class="admin-side glass"><div class="avatar">S♥</div><b>Admin Panel</b><br><small>Welcome, Aman321</small><nav>
+<div class="admin-shell"><aside class="admin-side glass"><div class="avatar">S♥</div><b>Admin Panel</b><br><small>Welcome, Shoaib123</small><nav>
 <button class="tabbtn active" onclick="showTab('dash',this)">📊 Dashboard</button>
 <button class="tabbtn" onclick="showTab('links',this)">💌 Guest Links</button>
 <button class="tabbtn" onclick="showTab('edit',this)">✏️ Edit Details</button>
@@ -351,15 +351,15 @@ tiltCard.addEventListener("mouseleave",()=>tiltCard.style.transform="");
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
 function toast(m){const t=document.getElementById("toastEl");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
 /* ADMIN AUTH */
-const DEFAULT_HASH="80a5b9d6f893cb40365d935d61ae35d4674b2f182bf7251244b627c4365eda31"; // sample: wedding2026
+const DEFAULT_HASH="a94a9830a399f80914df88af1bcf9d2b6671cf5ce1011d66561033b52b084bb7";
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function login(){let lock=+localStorage.getItem("lockUntil")||0;if(Date.now()<lock){loginMsg.textContent="Locked. Try again in "+Math.ceil((lock-Date.now())/60000)+" min.";return}
- const ok=adminUser.value.trim()==="Aman321"&&(await sha(adminPass.value))===(localStorage.getItem("adminHash")||DEFAULT_HASH);
+ const ok=adminUser.value.trim()==="Shoaib123"&&(await sha(adminPass.value))===(localStorage.getItem("adminHashV2")||DEFAULT_HASH);
  if(ok){sessionStorage.setItem("admin","1");localStorage.removeItem("tries");showAdmin()}else{let n=(+localStorage.getItem("tries")||0)+1;localStorage.setItem("tries",n);if(n>=5){localStorage.setItem("lockUntil",Date.now()+300000);localStorage.setItem("tries",0);loginMsg.textContent="Too many tries. Locked for 5 minutes."}else loginMsg.textContent="Wrong username or password ("+n+"/5)"}}
 function showAdmin(){loginPanel.classList.add("hidden");adminPanel.classList.remove("hidden");renderSent()}
 function logout(){sessionStorage.removeItem("admin");adminPanel.classList.add("hidden");loginPanel.classList.remove("hidden")}
 if(sessionStorage.getItem("admin"))showAdmin();
-async function changePass(){const p=newPass.value;if(p.length<8||!/[a-z]/i.test(p)||!/\d/.test(p)){toast("Min 8 chars, letter + number");return}localStorage.setItem("adminHash",await sha(p));newPass.value="";toast("Password changed ✓")}
+async function changePass(){const p=newPass.value;if(p.length<8||!/[a-z]/i.test(p)||!/\d/.test(p)){toast("Min 8 chars, letter + number");return}localStorage.setItem("adminHashV2",await sha(p));newPass.value="";toast("Password changed ✓")}
 function makeLink(){const name=guestName.value.trim();if(!name){toast("Guest name likho");return}
  const ev=[...eventChecks.querySelectorAll("input:checked")].map(x=>x.value);if(!ev.length){toast("Kam az kam 1 event select karo");return}
  const link=location.origin+location.pathname+"?to="+encodeURIComponent(name)+"&events="+ev.join(",")+"&theme="+theme;madeLink.value=link;
