@@ -252,6 +252,14 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
 @media(max-width:760px){
  .hero{background:linear-gradient(180deg,rgba(4,8,20,.10),rgba(4,8,20,.30) 40%,rgba(4,8,20,.90) 82%,var(--bg))}
 }
+
+/* Photo sized to viewport height, not tall hero; compact desktop card */
+.groom-photo{height:62svh}
+@media(min-width:761px){
+ .groom-photo{height:100svh;width:min(50vw,820px)}
+ .arch{padding:30px 38px;max-width:620px}
+ .arch h1{font-size:clamp(44px,4.4vw,66px)}
+}
 </style></head><body>
 <div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
