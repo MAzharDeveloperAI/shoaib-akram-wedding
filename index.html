@@ -273,6 +273,12 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
  .arch .count{margin:14px 0 12px}
  .arch .scrollcue{margin-top:8px}
 }
+
+/* Short desktop screens: scale card to fit, photo clears nav */
+@media(min-width:761px) and (max-height:920px){
+ .arch{transform:scale(.88);transform-origin:center left}
+ .groom-photo{top:88px;height:calc(100svh - 88px)}
+}
 </style></head><body>
 <div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
