@@ -240,6 +240,18 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
  .hero{background:linear-gradient(90deg,rgba(4,8,20,.88) 0%,rgba(4,8,20,.55) 42%,rgba(4,8,20,.05) 68%),linear-gradient(180deg,rgba(4,8,20,.10),rgba(4,8,20,.55) 88%,var(--bg)),url('groom.webp') right 3% center/auto 102% no-repeat;justify-content:flex-start;align-items:center;padding-left:5vw;padding-right:5vw}
  .arch{max-width:640px}
 }
+
+/* Groom photo as real img layer (predictable sizing, no bg zoom) */
+.hero{overflow:hidden}
+.groom-photo{position:absolute;top:0;right:0;height:62%;width:100%;object-fit:cover;object-position:center 12%;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.arch{position:relative;z-index:2}
+@media(min-width:761px){
+ .hero{background:linear-gradient(90deg,rgba(4,8,20,.92) 0%,rgba(4,8,20,.72) 40%,rgba(4,8,20,.18) 66%),linear-gradient(180deg,rgba(4,8,20,.10),rgba(4,8,20,.55) 88%,var(--bg))}
+ .groom-photo{height:100%;width:min(50vw,820px);object-position:center 14%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+}
+@media(max-width:760px){
+ .hero{background:linear-gradient(180deg,rgba(4,8,20,.10),rgba(4,8,20,.30) 40%,rgba(4,8,20,.90) 82%,var(--bg))}
+}
 </style></head><body>
 <div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
@@ -250,7 +262,7 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
 <div class="open-names">Muhammad<br>Shoaib Akram</div><p class="guestline">The Groom · Son of Muhammad Akram</p>
 <button class="seal" onclick="openInvitation()">S ♥</button><div class="tap">Tap the seal to open</div></div></div>
 
-<header class="hero"><div class="arch" id="tiltCard">
+<header class="hero"><img class="groom-photo" src="groom.webp" alt="Muhammad Shoaib Akram"><div class="arch" id="tiltCard">
 <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <p class="credits">Muhammad Akram &amp; Family Present</p><p class="eyebrow">A Wedding Film · Khanpur Nauranga</p>
 <h1>Muhammad<br>Shoaib Akram</h1><p class="date-strip">The Groom · Son of Muhammad Akram</p>
