@@ -260,6 +260,19 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
  .arch{padding:30px 38px;max-width:620px}
  .arch h1{font-size:clamp(44px,4.4vw,66px)}
 }
+
+/* Desktop: fit countdown+buttons in first screen, photo below nav */
+@media(min-width:761px){
+ .groom-photo{top:64px;height:calc(100svh - 64px)}
+ .hero{padding-top:96px;padding-bottom:28px}
+ .arch{padding:24px 36px}
+ .arch .bismillah{font-size:24px;margin-bottom:6px}
+ .arch .credits,.arch .eyebrow{margin:4px 0}
+ .arch h1{font-size:clamp(40px,4vw,58px);margin:8px 0}
+ .arch .date-strip,.arch .guestline{margin:5px 0}
+ .arch .count{margin:14px 0 12px}
+ .arch .scrollcue{margin-top:8px}
+}
 </style></head><body>
 <div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
