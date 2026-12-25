@@ -234,6 +234,12 @@ body.opened .filmbar.top{transform:translateY(-100%)}body.opened .filmbar.bottom
  .hero{background-position:center 10%;padding-bottom:40px}
  .arch{padding:40px 18px 30px}
 }
+
+/* Desktop: groom photo right, title card left so face stays clear */
+@media(min-width:761px){
+ .hero{background:linear-gradient(90deg,rgba(4,8,20,.88) 0%,rgba(4,8,20,.55) 42%,rgba(4,8,20,.05) 68%),linear-gradient(180deg,rgba(4,8,20,.10),rgba(4,8,20,.55) 88%,var(--bg)),url('groom.webp') right 4% top 8%/auto 128% no-repeat;justify-content:flex-start;align-items:center;padding-left:5vw;padding-right:5vw}
+ .arch{max-width:640px}
+}
 </style></head><body>
 <div id="progressBar"></div><div class="filmbar top"></div><div class="filmbar bottom"></div><canvas id="petals"></canvas><div class="orb a"></div><div class="orb b"></div>
 <div class="topbar"><div class="logo">S ♥</div><nav class="mainnav"><a href="#events">Events</a><a href="#rsvp">RSVP</a><a href="#adminSection" id="adminNavLink">Admin Panel</a></nav><div style="display:flex;gap:8px;align-items:center"><div class="themes"><button class="dot e" onclick="setTheme('emerald')" aria-label="Emerald theme"></button><button class="dot m" onclick="setTheme('maroon')" aria-label="Maroon theme"></button><button class="dot i" onclick="setTheme('ivory')" aria-label="Ivory theme"></button></div></div></div>
